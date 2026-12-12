@@ -1,0 +1,12 @@
+{
+  "name": "parcel-rescue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Place an urgent pickup between moving couriers. Find the cheapest insertion and see who can still make the deadline.",
+  "scripts": {
+    "test": "node --test tests/router.test.cjs tests/experiment.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

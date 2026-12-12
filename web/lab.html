@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>RouteForge · Fleet optimization</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <i data-ico="route"></i>RouteForge
+          <span class="badge">Fleet optimization</span>
+        </div>
+        <div class="tools">
+          <button id="help" data-ico="circle-help" aria-label="How it works">
+            <span>How it works</span></button
+          ><button
+            class="primary"
+            data-ico="download"
+            id="export"
+            aria-label="Export plan"
+          >
+            <span>Export plan</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Delivery planner</h1>
+          <p>Compare routes for a fleet of capacity-limited vehicles.</p>
+        </div>
+        <div class="tools">
+          <button id="upload" data-ico="upload">Import stops</button
+          ><button id="reset" data-ico="rotate-ccw">Reset</button>
+        </div>
+      </div>
+      <div id="kpis" class="kpis"></div>
+      <div class="cols">
+        <div class="stack">
+          <section class="card mapcard">
+            <div class="head">
+              <h2>Westport <small>· Simulated grid</small></h2>
+              <div class="tabs" id="view">
+                <button id="plan" class="active">Planned</button
+                ><button id="raw">Input order</button>
+              </div>
+            </div>
+            <svg
+              id="map"
+              viewBox="0 0 800 480"
+              aria-label="Fleet route map"
+            ></svg>
+            <div class="row wrap mapfoot">
+              <div class="legend">
+                <span class="hub"></span> Depot · 20 grid units per km
+              </div>
+              <button class="mini" id="animate" data-ico="play">
+                Replay routes
+              </button>
+            </div>
+          </section>
+          <section class="card">
+            <div class="head">
+              <h2>Driver manifests</h2>
+              <span class="muted">Every trip starts and ends at the depot</span>
+            </div>
+            <div class="scroller">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Trip</th>
+                    <th>Stop sequence</th>
+                    <th>Load</th>
+                    <th>Distance</th>
+                    <th>Drive time</th>
+                  </tr>
+                </thead>
+                <tbody id="routes"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+        <aside class="stack">
+          <section class="card pad">
+            <h2>Plan settings</h2>
+            <label class="label"
+              >Routing method<select id="method" class="full top">
+                <option value="savings">Clarke–Wright + 2-opt</option>
+                <option value="nearest">Nearest feasible stop</option>
+              </select></label
+            >
+            <label class="label"
+              ><div class="row">
+                Vehicle capacity <output id="capText"></output>
+              </div>
+              <input id="cap" type="range" min="12" max="55" value="23"
+            /></label>
+            <label class="label"
+              ><div class="row">
+                Average speed <output id="speedText"></output>
+              </div>
+              <input id="speed" type="range" min="15" max="80" value="35"
+            /></label>
+            <hr />
+            <div class="row">
+              <b>Stop editor</b><span class="tag" id="count"></span>
+            </div>
+            <p class="muted top">
+              Select a marker or click empty space to add a stop. Drag to
+              reposition.
+            </p>
+            <div class="flex top">
+              <select aria-label="Selected stop" id="picked"></select
+              ><label
+                >Demand
+                <input type="number" id="demand" min="1" max="12" value="2"
+              /></label>
+            </div>
+            <button id="remove" class="full top" data-ico="trash-2">
+              Remove stop
+            </button>
+          </section>
+          <section class="card pad">
+            <h3>Route focus</h3>
+            <div id="focus"></div>
+            <small
+              >Select a trip to isolate it. Select again to see the full
+              plan.</small
+            >
+          </section>
+        </aside>
+      </div>
+      <input type="file" id="file" accept=".csv" hidden />
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="msg" role="status"></div>
+    <script src="./icons.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./engine.js"></script>
+    <script src="./app.js"></script>
+  <div style="text-align:center;padding:24px;font:14px sans-serif"><a href="./" style="color:inherit">← Back to Parcel Rescue</a></div></body>
+</html>

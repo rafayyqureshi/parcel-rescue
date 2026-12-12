@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Parcel Rescue · Rafay Qureshi</title>
+    <meta
+      name="description"
+      content="Place an urgent pickup between moving couriers. Find the cheapest insertion and see who can still make the deadline."
+    />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body style="--hi: #ffc178">
+    <header>
+      <a class="brand" href="./"><i></i>Parcel Rescue</a>
+      <nav>
+        <a class="repo" href="https://github.com/rafayyqureshi/parcel-rescue"
+          >GitHub ↗︎</a
+        ><a href="lab.html">Fleet planner ↗︎</a>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="k">N° 10 &nbsp; / &nbsp; Dynamic dispatch</div>
+          <h1>Intercept a missed delivery.</h1>
+        </div>
+        <p>
+          Place an urgent pickup between moving couriers. Find the cheapest
+          insertion and see who can still make the deadline.
+        </p>
+      </div>
+      <div class="desk">
+        <section class="scene">
+          <div class="meta">
+            <span id="title"></span
+            ><output aria-live="polite" id="status"></output>
+          </div>
+          <div class="display">
+            <canvas
+              id="stage"
+              width="960"
+              height="500"
+              aria-label="Dynamic dispatch visualization"
+            ></canvas>
+            <div id="extra"></div>
+          </div>
+          <div class="tools" id="tools"></div>
+        </section>
+        <aside class="ctrl" id="ctrl"></aside>
+      </div>
+      <details>
+        <summary>How it works &amp; limitations</summary>
+        <p>
+          Every insertion before a remaining stop or the depot is evaluated at
+          constant speed. Feasible detours are ranked by added distance,
+          otherwise earliest arrival wins. The map is a synthetic plane with no
+          traffic or service times.
+        </p>
+        <br /><a
+          href="https://github.com/rafayyqureshi/parcel-rescue/blob/main/GUIDE.md"
+          style="color: #ffc178"
+          >Read the fleet planner guide ↗︎</a
+        >
+      </details>
+    </main>
+    <footer>
+      <a href="https://github.com/rafayyqureshi">Rafay Qureshi ↗︎</a
+      ><span>Local processing · No API key</span
+      ><a href="https://github.com/rafayyqureshi/parcel-rescue"
+        >Source code ↗︎</a
+      >
+    </footer>
+    <script src="engine.js"></script>
+    <script src="core.js"></script>
+    <script src="desk.js"></script>
+    <script src="tool.js"></script>
+  </body>
+</html>

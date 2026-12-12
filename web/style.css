@@ -1,0 +1,93 @@
+:root {
+  --accent: #225be7;
+  --bg: #f4f6f9;
+  --fg: #152338;
+  --radius: 14px;
+}
+.mapcard {
+  overflow: hidden;
+}
+#map {
+  background: #eaeff0;
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+  cursor: crosshair;
+}
+#map g[data-id] {
+  cursor: grab;
+}
+.mapfoot {
+  padding: 14px 20px;
+}
+.hub {
+  width: 12px;
+  height: 12px;
+  background: var(--fg);
+  border-radius: 3px;
+  transform: rotate(45deg);
+}
+#demand {
+  width: 66px;
+}
+#picked {
+  flex: 1;
+}
+.kpi:last-child b {
+  color: var(--accent);
+}
+.spot {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+#focus {
+  margin: 14px 0;
+  max-height: 300px;
+  overflow: auto;
+}
+#focus button {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin: 6px 0;
+}
+.activeTrip {
+  background: var(--tint);
+  border-color: var(--accent);
+}
+#routes td:nth-child(2) {
+  white-space: normal;
+  min-width: 155px;
+}
+h2 small {
+  font: 500 0.84rem Inter;
+  letter-spacing: 0;
+  color: var(--sub);
+}
+.mapfoot .legend {
+  font-size: 0.8rem;
+}
+.mapcard .head {
+  border: 0;
+}
+@media (max-width: 600px) {
+  #map {
+    min-width: 100%;
+  }
+  .mapfoot {
+    padding: 12px;
+  }
+  .head {
+    gap: 8px;
+  }
+  .head .tabs button {
+    font-size: 0.75rem;
+    padding: 6px;
+  }
+  .mapcard h2 small {
+    display: none;
+  }
+}
