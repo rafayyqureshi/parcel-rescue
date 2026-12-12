@@ -2,7 +2,7 @@
  
 **Intercept a missed delivery.** Place an urgent pickup between moving couriers. Find the cheapest insertion and see who can still make the deadline.
 
-[Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
+[Live demo](https://parcel-rescue-rafay.netlify.app/) · [Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
 
 ![Parcel Rescue workspace](preview.webp)
 
